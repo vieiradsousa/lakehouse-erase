@@ -16,10 +16,10 @@ It is **read-only**: it never deletes or rewrites anything. You run the clean-up
 
 ## Install
 
-Version 0.1.0 is not on PyPI yet. Install it from a checkout, with the formats you need:
+Install it with the formats you need:
 
 ```bash
-pip install '.[iceberg,delta]'
+pip install 'lakehouse-erase[iceberg,delta]'
 ```
 
 It needs Python 3.10 or later. The core depends only on `pyarrow`; `[iceberg]` adds `pyiceberg` and
