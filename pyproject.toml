@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lakehouse-erase"
+version = "0.1.0"
+description = "Read-only scanner that finds where a data subject's identifiers physically survive in Apache Iceberg and Delta Lake tables after a DELETE."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = ["pyarrow>=18"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/vieiradsousa/lakehouse-erase"
+Issues = "https://github.com/vieiradsousa/lakehouse-erase/issues"
+Changelog = "https://github.com/vieiradsousa/lakehouse-erase/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+iceberg = ["pyiceberg[pyarrow]>=0.12,<0.13"]
+delta = ["deltalake>=1.6.6,<2"]
+
+[project.scripts]
+lakehouse-erase = "lakehouse_erase.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "mypy", "ruff", "pyiceberg[pyarrow,sql-sqlite,pyiceberg-core]>=0.12,<0.13", "deltalake>=1.6.6,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lakehouse_erase"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["pyarrow.*", "deltalake.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
